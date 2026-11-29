@@ -23,7 +23,7 @@ The second task is slower, but both are easy in the sense that matters here. If 
 
 ### Example 2: Sudoku (checking is easy, solving is not)
 
-- **Checking.** A filled 9 × 9 grid is correct if each of the 9 rows, 9 columns and 9 boxes contains every digit once. That is 27 groups of 9 cells, or 243 cell checks. For a 100 × 100 grid it is 300 groups of 100 cells, or 30,000 checks: still a fraction of a second.
+- **Checking.** A filled 9 × 9 grid is correct if each of the 9 rows, 9 columns and 9 boxes contains every digit once, and the digits printed in the original puzzle are still in place. That is 27 groups of 9 cells, or 243 cell checks, plus at most 81 more to compare with the original puzzle. For a 100 × 100 grid it is 300 groups of 100 cells, or 30,000 checks: still a fraction of a second.
 - **Solving.** A typical 9 × 9 puzzle has about 50 empty cells. Trying every way to fill them with the digits 1 to 9 means up to 9^50, about 5 × 10^47, combinations. Real solvers skip most of these, and 9 × 9 puzzles are easy for a computer in practice. But as the grid grows, no known method is guaranteed to finish quickly on every puzzle.
 
 ### Example 3: study partners versus project teams
@@ -31,7 +31,7 @@ The second task is slower, but both are easy in the sense that matters here. If 
 Take a class of 30 students and a list saying which pairs of students get along.
 
 - **Teams of two.** There are about 6.2 × 10^15 ways to split 30 students into 15 pairs, far too many to try one by one. Yet a clever algorithm, published by Jack Edmonds in 1965, finds a compatible pairing (if one exists) in polynomial time. In the same paper Edmonds argued that polynomial running time is a good definition of "efficient".
-- **Teams of three.** There are about 1.2 × 10^18 ways to split the class into 10 teams of three, and now all three members of each team must get along. No clever algorithm is known for this version.
+- **Teams of three.** There are about 1.2 × 10^18 ways to split the class into 10 teams of three, and now all three members of each team must get along. No polynomial-time algorithm is known for this version.
 - **Checking** a proposed plan is easy in both cases. For teams of three, you look at 10 teams and check 3 pairs in each: 30 lookups.
 
 *Where do these numbers come from?* Take the first student on the list: there are 29 possible partners. Set that pair aside and take the next unpaired student: 27 possible partners remain. Then 25, then 23, and so on down to 1. The total is 29 × 27 × 25 × … × 3 × 1 = 6,190,283,353,629,375, or about 6.2 × 10^15. For teams of three the idea is the same: the first student chooses 2 teammates from the other 29 (406 ways), the next unassigned student chooses 2 from the remaining 26 (325 ways), and so on, giving about 1.2 × 10^18. You can check both in Python:
@@ -296,3 +296,7 @@ The claims on the left come up often in popular posts. You can use this table to
 - Lance Fortnow, ["Respect the P v NP Problem"](https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html), Computational Complexity blog, June 2026. An expert's view on AI and P vs NP.
 - XenoSpectrum, [article on OpenAI's ETH claim](https://xenospectrum.com/en/openai-exponential-time-hypothesis-false-claim/), October 2026. A careful account of what the claim does and does not show.
 - Clay Mathematics Institute, [P vs NP](https://www.claymath.org/millennium/p-vs-np/), the official Millennium Prize page for the problem.
+
+---
+
+© 2026 İnanç Arın. This work is licensed under a [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may share and adapt it, as long as you give appropriate credit.
