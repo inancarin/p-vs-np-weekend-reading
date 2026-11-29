@@ -1,0 +1,89 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+/* Narrower, book-like reading column */
+.container-lg {
+  max-width: 760px;
+}
+
+.markdown-body {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #1f2328;
+}
+
+/* Title and section headings */
+.markdown-body h1 {
+  font-size: 2.1em;
+  line-height: 1.25;
+  border-bottom: none;
+  margin-bottom: 0.2em;
+}
+
+.markdown-body h2 {
+  margin-top: 2.4em;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid #e8eaed;
+}
+
+.markdown-body h3 {
+  margin-top: 1.8em;
+}
+
+/* Byline under the title */
+.markdown-body h1 + p em {
+  color: #6b7280;
+  font-style: normal;
+}
+
+/* Figures: centered, framed, with the caption line under them */
+.markdown-body p > img {
+  display: block;
+  margin: 1.5em auto 0.4em;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+.markdown-body p:has(> img) + p > em:only-child {
+  display: block;
+  text-align: center;
+  font-size: 0.85em;
+  color: #6b7280;
+  margin-bottom: 1.5em;
+}
+
+/* Code blocks */
+.markdown-body pre {
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  font-size: 0.85em;
+}
+
+/* Tables */
+.markdown-body table {
+  display: table;
+  width: 100%;
+  font-size: 0.92em;
+}
+
+.markdown-body table th {
+  background: #f6f8fa;
+}
+
+/* Links */
+.markdown-body a {
+  text-underline-offset: 2px;
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .markdown-body {
+    font-size: 16px;
+  }
+  .markdown-body h1 {
+    font-size: 1.7em;
+  }
+}
